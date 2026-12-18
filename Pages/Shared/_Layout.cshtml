@@ -1,3 +1,8 @@
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    var antiforgeryToken = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+}
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -6,7 +11,8 @@
     <title>@ViewData["Title"]</title>
     <script src="/js/htmx.min.js"></script>
 </head>
-<body>
+<body hx-headers:inherited='{"RequestVerificationToken": "@antiforgeryToken"}'>
+@* <body> *@
     @RenderBody()
 </body>
 </html>

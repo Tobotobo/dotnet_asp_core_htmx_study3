@@ -1,0 +1,11 @@
+@page
+@model YourApp.Pages.ClickMeModel
+
+<a href="/">戻る</a>
+
+<button type="button"
+        hx-post="@Url.Page(null, "Clicked")"
+        hx-swap="outerHTML">
+        @* hx-headers='{"RequestVerificationToken": "@Model.RequestVerificationToken"}' *@
+    Click Me
+</button>
