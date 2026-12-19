@@ -9,16 +9,21 @@
 <h1>カウンター</h1>
 
 <form id="counter"
-        hx-post="?handler=Increment"
-        hx-target="this"
-        hx-select="#counter"
-        hx-swap="outerHTML">
-
-    @* @Html.AntiForgeryToken() *@
+      hx-target:inherited="#counter"
+      hx-select:inherited="#counter"
+      hx-swap="outerHTML">
 
     <input type="hidden" name="count" value="@Model.Count">
 
     <p>Current count: @Model.Count</p>
 
-    <button type="submit">Click me</button>
+    <button type="button"
+            hx-post="?handler=Increment">
+        +1
+    </button>
+
+    <button type="button"
+            hx-post="?handler=Decrement">
+        -1
+    </button>
 </form>

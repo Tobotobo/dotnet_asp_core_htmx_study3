@@ -12,4 +12,9 @@ public class CounterModel : PageModel
     {
         Count++;
     }
+
+    public void OnPostDecrement()
+    {
+        Count--;
+    }
 }

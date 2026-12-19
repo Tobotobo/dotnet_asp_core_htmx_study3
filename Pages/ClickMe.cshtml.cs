@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace YourApp.Pages;
+namespace MyApp.Pages;
 
 public class ClickMeModel(IAntiforgery antiforgery) : PageModel
 {
@@ -15,9 +15,6 @@ public class ClickMeModel(IAntiforgery antiforgery) : PageModel
 
     public IActionResult OnPostClicked()
     {
-        // htmx リクエストかを判別したい場合
-        // var isHtmx = Request.Headers.ContainsKey("HX-Request");
-
         var html = """
             <button type="button" disabled>
                 Clicked!
