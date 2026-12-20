@@ -1,0 +1,43 @@
+@page
+@model MyApp.Pages.List.IndexModel
+@{
+    ViewData["Title"] = "リスト";
+}
+
+<a href="/">戻る</a>
+
+<h1>リスト</h1>
+
+@if (Model.Users.Count == 0)
+{
+    <p>表示するユーザーがいません。</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>氏名</th>
+                <th>メールアドレス</th>
+                <th>権限</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.Name</td>
+                    <td>@user.Email</td>
+                    <td>@user.Role</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 4px 8px; }
+</style>
