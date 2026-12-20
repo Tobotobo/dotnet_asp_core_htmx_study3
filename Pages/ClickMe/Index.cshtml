@@ -6,7 +6,7 @@
 <h1>Click Me</h1>
 
 <button type="button"
-        hx-post="@Url.Page(null, "Clicked")"
+        hx-post="@Url.Page(pageName: null, pageHandler: "Clicked")"
         hx-swap="outerHTML">
     Click Me
 </button>
