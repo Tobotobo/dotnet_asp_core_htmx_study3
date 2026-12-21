@@ -37,7 +37,10 @@ Program.cs を変更
 ```cs
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages(options =>
+{
+    options.Conventions.AddPageRoute("/Index/Index", "");
+});
 
 var app = builder.Build();
 
@@ -88,7 +91,7 @@ Pages/_ViewStart.cshtml を追加
 
 ### Index ページの追加
 
-Pages/Index.cshtml
+Pages/Index/Index.cshtml
 ```html
 @page
 @{
@@ -105,10 +108,10 @@ Pages/Index.cshtml
 
 ### Counter ページの追加
 
-Pages/Counter.cshtml
+Pages/Counter/Index.cshtml
 ```html
 @page
-@model MyApp.Pages.CounterModel
+@model MyApp.Pages.Counter.IndexModel
 @{
     ViewData["Title"] = "カウンター";
 }
@@ -138,14 +141,14 @@ Pages/Counter.cshtml
 </form>
 ```
 
-Pages/Counter.cshtml.cs
+Pages/Counter/Index.cshtml.cs
 ```cs
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace MyApp.Pages;
+namespace MyApp.Pages.Counter;
 
-public class CounterModel : PageModel
+public class IndexModel : PageModel
 {
     [BindProperty]
     public int Count { get; set; }

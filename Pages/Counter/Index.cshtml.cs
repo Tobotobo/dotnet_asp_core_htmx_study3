@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace MyApp.Pages;
+namespace MyApp.Pages.Counter;
 
-public class CounterModel : PageModel
+public class IndexModel : PageModel
 {
     [BindProperty]
     public int Count { get; set; }
