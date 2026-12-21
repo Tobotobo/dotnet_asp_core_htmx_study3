@@ -1,0 +1,33 @@
+@page
+@model MyApp.Pages.Search.IndexModel
+@{
+    ViewData["Title"] = "検索";
+}
+
+<a href="/">戻る</a>
+
+<h1>検索</h1>
+
+<form hx-get="?handler=Search" 
+      hx-target="#user-list",
+      hx-trigger="submit, load">      
+    <input type="search" name="keyword" placeholder="氏名・メール・権限で検索" />
+    <button type="submit">検索</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>氏名</th>
+            <th>メールアドレス</th>
+            <th>権限</th>
+        </tr>
+    </thead>
+    <tbody id="user-list"></tbody>
+</table>
+
+<style>
+    table { border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #999; padding: 4px 8px; }
+</style>
