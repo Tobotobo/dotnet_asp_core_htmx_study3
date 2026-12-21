@@ -1,0 +1,17 @@
+@model IndexModel.UserItem
+
+<tr id="user-row-@Model.Id">
+    <td>@Model.Id</td>
+    <td>@Model.Name</td>
+    <td>@Model.Email</td>
+    <td>@Model.Role</td>
+    <td>
+        <button type="button"
+                hx-get="?handler=Edit&id=@Model.Id"
+                hx-target="#edit-dialog"
+                hx-swap="innerHTML"
+                hx-on:htmx:after:swap="document.getElementById('edit-dialog').showModal()">
+            編集
+        </button>
+    </td>
+</tr>

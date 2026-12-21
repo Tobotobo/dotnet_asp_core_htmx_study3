@@ -1,0 +1,46 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "編集";
+}
+
+<a href="/">戻る</a>
+
+<h1>編集</h1>
+
+@if (Model.Users.Count == 0)
+{
+    <p>表示するユーザーがいません。</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>氏名</th>
+                <th>メールアドレス</th>
+                <th>権限</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <partial name="_UserRow" model="user" />
+            }
+        </tbody>
+    </table>
+}
+
+<dialog id="edit-dialog"></dialog>
+
+<style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 4px 8px; }
+    dialog { border: 1px solid #999; padding: 16px; min-width: 300px; }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
+    .form-field { margin-bottom: 8px; }
+    .form-field label { display: block; }
+    .dialog-actions { margin-top: 12px; display: flex; gap: 8px; }
+</style>
