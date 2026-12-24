@@ -1,5 +1,5 @@
 @page
-@model MyApp.Pages.Counter.IndexModel
+@model IndexModel
 @{
     ViewData["Title"] = "カウンター";
 }
@@ -18,12 +18,12 @@
     <p>Current count: @Model.Count</p>
 
     <button type="button"
-            hx-post="?handler=Increment">
+            hx-post="@Url.Page(pageName: null, pageHandler: "Increment")">
         +1
     </button>
 
     <button type="button"
-            hx-post="?handler=Decrement">
+            hx-post="@Url.Page(pageName: null, pageHandler: "Decrement")">
         -1
     </button>
 </form>

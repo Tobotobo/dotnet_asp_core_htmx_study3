@@ -2,10 +2,9 @@
 
 <h2>ユーザー編集（ID: @Model.Id）</h2>
 
-<form hx-post="?handler=Edit"
+<form hx-post="@Url.Page(pageName: null, pageHandler: "Edit")"
       hx-target="#user-row-@Model.Id"
-      hx-swap="outerHTML"
-      hx-on:htmx:after:request="this.closest('dialog').close()">
+      hx-swap="outerHTML">
 
     <input type="hidden" name="id" value="@Model.Id" />
 
@@ -29,6 +28,10 @@
 
     <div class="dialog-actions">
         <button type="submit">保存</button>
-        <button type="button" onclick="this.closest('dialog').close()">キャンセル</button>
+        <button type="button"
+                commandfor="edit-dialog"
+                command="close">
+            キャンセル
+        </button>
     </div>
 </form>

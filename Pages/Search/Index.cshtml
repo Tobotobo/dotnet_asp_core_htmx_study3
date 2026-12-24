@@ -1,5 +1,5 @@
 @page
-@model MyApp.Pages.Search.IndexModel
+@model IndexModel
 @{
     ViewData["Title"] = "検索";
 }
@@ -8,7 +8,7 @@
 
 <h1>検索</h1>
 
-<form hx-get="?handler=Search" 
+<form hx-get="@Url.Page(pageName: null, pageHandler: "Search")"
       hx-target="#user-list",
       hx-trigger="submit, load">      
     <input type="search" name="keyword" placeholder="氏名・メール・権限で検索" />

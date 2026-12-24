@@ -7,10 +7,11 @@
     <td>@Model.Role</td>
     <td>
         <button type="button"
-                hx-get="?handler=Edit&id=@Model.Id"
+                commandfor="edit-dialog"
+                command="show-modal"
+                hx-get="@Url.Page(pageName: null, pageHandler:"Edit", values: new { id = Model.Id })"
                 hx-target="#edit-dialog"
-                hx-swap="innerHTML"
-                hx-on:htmx:after:swap="document.getElementById('edit-dialog').showModal()">
+                hx-swap="innerHTML">
             編集
         </button>
     </td>

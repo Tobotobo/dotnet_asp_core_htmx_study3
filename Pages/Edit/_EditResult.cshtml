@@ -1,0 +1,9 @@
+@model IndexModel.UserItem
+
+<hx-partial hx-target="#user-row-@Model.Id" hx-swap="outerHTML">
+    <partial name="_UserRow" model="Model" />
+</hx-partial>
+
+<hx-partial hx-target="#edit-dialog" hx-swap="outerHTML">
+    <dialog id="edit-dialog"></dialog>
+</hx-partial>

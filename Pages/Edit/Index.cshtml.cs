@@ -37,7 +37,7 @@ public class IndexModel : PageModel
         var updated = new UserItem(id, name, email, role);
         _users[index] = updated;
 
-        return Partial("_UserRow", updated);
+        return Partial("_EditResult", updated);
     }
 
     public sealed record UserItem(int Id, string Name, string Email, string Role);
