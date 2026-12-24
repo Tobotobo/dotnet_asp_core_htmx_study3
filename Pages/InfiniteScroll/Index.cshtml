@@ -1,0 +1,30 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "無限スクロール";
+}
+
+<a href="/">戻る</a>
+
+<h1>無限スクロール</h1>
+
+<p>全 @Model.TotalCount 件</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>氏名</th>
+            <th>メールアドレス</th>
+            <th>権限</th>
+        </tr>
+    </thead>
+    <tbody>
+        <partial name="_UserRows" model="Model.Rows" />
+    </tbody>
+</table>
+
+<style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 4px 8px; }
+</style>

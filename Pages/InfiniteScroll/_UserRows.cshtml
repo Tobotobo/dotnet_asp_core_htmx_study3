@@ -1,0 +1,30 @@
+@model IndexModel.UserRows
+
+@foreach (var user in Model.Users)
+{
+    <tr>
+        <td>@user.Id</td>
+        <td>@user.Name</td>
+        <td>@user.Email</td>
+        <td>@user.Role</td>
+    </tr>
+}
+
+@if (Model.NextPageNumber is int nextPageNumber)
+{
+    @*
+        この行が画面に入ると（revealed）、続きを一度だけ取得し、この行自体を応答で置き換える。
+        応答の末尾にも次の行があるため、最後のページまで読み込みが繰り返される。
+    *@
+    <tr hx-get="@Url.Page(pageName: null, pageHandler: "More", values: new { pageNumber = nextPageNumber })"
+        hx-trigger="revealed"
+        hx-swap="outerHTML">
+        <td colspan="4">読み込み中...</td>
+    </tr>
+}
+else
+{
+    <tr>
+        <td colspan="4">すべて表示しました</td>
+    </tr>
+}
