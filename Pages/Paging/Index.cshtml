@@ -1,0 +1,83 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "ページング";
+}
+
+<a href="/">戻る</a>
+
+<h1>ページング</h1>
+
+@* 
+  hx-boost
+  この記述は、#user-page の内側にあるページング用の <a> リンクだけを
+  非同期通信（AJAX）化し、サーバーから返る通常の HTML ページ全体から 
+  #user-page 部分だけを抜き出して丸ごと差し替える設定です。
+  hx-boost の既定動作によりブラウザの URL と履歴も自動で更新されるため、
+  画面全体の再読み込みを避けつつ、戻る・進む操作やリロードにも対応できます。
+  また、#user-page の外にある <a href="/">戻る</a> には影響せず、
+  そちらは通常のページ遷移になります。
+*@
+<div id="user-page" hx-boost:inherited="swap:outerHTML target:#user-page select:#user-page">
+    <p>全 @Model.TotalCount 件（@Model.PageNumber / @Model.TotalPages ページ）</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>氏名</th>
+                <th>メールアドレス</th>
+                <th>権限</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.Name</td>
+                    <td>@user.Email</td>
+                    <td>@user.Role</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <nav aria-label="ページ移動">
+        @if (Model.PageNumber > 1)
+        {
+            <a href="@Url.Page(pageName: null, values: new { pageNumber = Model.PageNumber - 1 })">前へ</a>
+        }
+        else
+        {
+            <span>前へ</span>
+        }
+
+        @for (var number = 1; number <= Model.TotalPages; number++)
+        {
+            if (number == Model.PageNumber)
+            {
+                <strong aria-current="page">@number</strong>
+            }
+            else
+            {
+                <a href="@Url.Page(pageName: null, values: new { pageNumber = number })">@number</a>
+            }
+        }
+
+        @if (Model.PageNumber < Model.TotalPages)
+        {
+            <a href="@Url.Page(pageName: null, values: new { pageNumber = Model.PageNumber + 1 })">次へ</a>
+        }
+        else
+        {
+            <span>次へ</span>
+        }
+    </nav>
+</div>
+
+<style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 4px 8px; }
+    nav { display: flex; gap: 8px; margin-top: 12px; }
+</style>
