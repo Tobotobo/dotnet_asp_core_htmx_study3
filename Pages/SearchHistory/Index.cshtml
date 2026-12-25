@@ -1,0 +1,91 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "URLへの検索条件の反映と復元";
+}
+
+<a href="@Url.Page(pageName: "/Index/Index")">戻る</a>
+
+<h1>URLへの検索条件の反映と復元</h1>
+
+@*
+  hx-push-url と hx-history-elt
+  検索フォームの送信時は hx-push-url="true" で検索条件を URL（クエリ文字列）へ反映し、
+  #search-result だけを部分更新します。
+  ブラウザの戻る・進む操作時は、htmx v4 が履歴の URL を再取得し、
+  hx-history-elt を付けた #search-area（検索フォーム＋検索結果）を復元するため、
+  入力欄と一覧の両方が URL の検索条件と一致した状態に戻ります。
+  リロードや URL の直接アクセス時は、OnGet がクエリ文字列から同様に復元します。
+*@
+<div id="search-area" hx-history-elt>
+    <form method="get"
+          action="@Url.Page(pageName: null)"
+          hx-get="@Url.Page(pageName: null)"
+          hx-target="#search-result"
+          hx-select="#search-result"
+          hx-swap="outerHTML"
+          hx-push-url="true">
+        <label>
+            キーワード:
+            <input type="search" name="keyword" value="@Model.Keyword" placeholder="氏名・メールで検索" />
+        </label>
+
+        <label>
+            権限:
+            <select name="role">
+                <option value="" selected="@string.IsNullOrEmpty(Model.Role)">すべて</option>
+                @foreach (var role in IndexModel.Roles)
+                {
+                    <option value="@role" selected="@(Model.Role == role)">@role</option>
+                }
+            </select>
+        </label>
+
+        <button type="submit">検索</button>
+        <a href="@Url.Page(pageName: null)"
+           hx-get="@Url.Page(pageName: null)"
+           hx-target="#search-area"
+           hx-select="#search-area"
+           hx-swap="outerHTML"
+           hx-push-url="true">クリア</a>
+    </form>
+
+    <div id="search-result">
+        <p>検索結果: @Model.Users.Count 件（全 @Model.TotalCount 件）</p>
+
+        @if (Model.Users.Count == 0)
+        {
+            <p>条件に一致するユーザーがいません。</p>
+        }
+        else
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>氏名</th>
+                        <th>メールアドレス</th>
+                        <th>権限</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        <tr>
+                            <td>@user.Id</td>
+                            <td>@user.Name</td>
+                            <td>@user.Email</td>
+                            <td>@user.Role</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+<style>
+    form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 4px 8px; }
+</style>
