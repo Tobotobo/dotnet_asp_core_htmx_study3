@@ -1,0 +1,55 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "並び替え";
+}
+
+<a href="@Url.Page(pageName: "/Index/Index")">戻る</a>
+
+<h1>並び替え</h1>
+
+@*
+  hx-boost
+  #user-list の内側にある列見出しの <a> リンクだけを非同期通信（AJAX）化し、
+  サーバーから返る通常の HTML ページ全体から #user-list 部分だけを抜き出して差し替えます。
+  hx-boost の既定動作によりブラウザの URL と履歴も自動で更新されるため、
+  画面全体の再読み込みを避けつつ、戻る・進む操作やリロードにも対応できます。
+*@
+<div id="user-list" hx-boost:inherited="swap:outerHTML target:#user-list select:#user-list">
+    <p>並び順: @Model.CurrentColumnLabel（@(Model.IsDescending ? "降順" : "昇順")）</p>
+
+    <table>
+        <thead>
+            <tr>
+                @foreach (var column in IndexModel.Columns)
+                {
+                    <th scope="col" aria-sort="@Model.GetAriaSort(column.Key)">
+                        <a href="@Url.Page(pageName: null, values: new { sortBy = column.Key, sortDir = Model.GetNextSortDir(column.Key) })">
+                            @column.Label
+                            @if (Model.IsSortedBy(column.Key))
+                            {
+                                <span aria-hidden="true">@(Model.IsDescending ? "▼" : "▲")</span>
+                            }
+                        </a>
+                    </th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.Name</td>
+                    <td>@user.Email</td>
+                    <td>@user.Role</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 4px 8px; }
+</style>
